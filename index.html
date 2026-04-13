@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>A Rated Waste Services | North East's #1 Rubbish Removal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    /* ---------- RESET & VARIABLES ---------- */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:        #2F5FA3;
+      --blue-dark:   #1a3d72;
+      --blue-light:  #4a7ec8;
+      --blue-faint:  #e8eef8;
+      --white:       #ffffff;
+      --off-white:   #f5f7fb;
+      --charcoal:    #1a1d26;
+      --mid:         #3a3f52;
+      --muted:       #6b7394;
+      --accent:      #e8f040;
+      --radius:      4px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--charcoal);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ---------- NAVIGATION ---------- */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw;
+      height: 76px;
+      background: rgba(26,29,38,.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+    .nav-logo img { height: 52px; }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,.72);
+      text-decoration: none;
+      font-size: .92rem;
+      font-weight: 500;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta {
+      background: var(--blue);
+      color: var(--white);
+      padding: 10px 26px;
+      border-radius: var(--radius);
+      font-weight: 600;
+      text-decoration: none;
+      font-size: .9rem;
+      letter-spacing: .04em;
+      transition: background .2s, transform .15s;
+    }
+    .nav-cta:hover { background: var(--blue-light); transform: translateY(-1px); }
+
+    /* ---------- HERO SECTION (with auto‑playing carousel) ---------- */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 100px 5vw 80px;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, #0d1829 0%, #1a3050 40%, #0d1829 100%);
+      z-index: 0;
+    }
+    .hero-triangle {
+      position: absolute;
+      right: -60px; top: 50%;
+      transform: translateY(-50%);
+      width: 680px; height: 680px;
+      clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+      background: linear-gradient(160deg, var(--blue) 0%, var(--blue-dark) 100%);
+      opacity: .18;
+      z-index: 1;
+    }
+    .hero-triangle2 {
+      position: absolute;
+      right: 80px; top: 55%;
+      transform: translateY(-50%) rotate(12deg);
+      width: 420px; height: 420px;
+      clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+      background: var(--accent);
+      opacity: .06;
+      z-index: 1;
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(47,95,163,.07) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(47,95,163,.07) 1px, transparent 1px);
+      background-size: 60px 60px;
+      z-index: 1;
+    }
+
+    .hero-row {
+      position: relative; z-index: 5;
+      display: flex; align-items: center; gap: 40px;
+      width: 100%;
+      flex-wrap: wrap;
+    }
+    .hero-content { flex: 1 1 400px; max-width: 620px; }
+    .hero-carousel-wrapper { flex: 1 1 460px; min-width: 300px; }
+
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(47,95,163,.25);
+      border: 1px solid rgba(47,95,163,.4);
+      border-radius: 99px;
+      padding: 6px 18px;
+      font-size: .8rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 28px;
+      animation: fadeUp .7s ease both;
+    }
+    .hero-tag span { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+    h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.4rem, 8vw, 6.8rem);
+      line-height: .95;
+      letter-spacing: .02em;
+      color: var(--white);
+      animation: fadeUp .7s .1s ease both;
+    }
+    h1 em {
+      font-style: normal;
+      color: var(--accent);
+      display: block;
+    }
+    .hero-sub {
+      margin-top: 28px;
+      font-size: 1.15rem;
+      font-weight: 300;
+      color: rgba(255,255,255,.7);
+      max-width: 520px;
+      line-height: 1.7;
+      animation: fadeUp .7s .2s ease both;
+    }
+    .hero-ctas {
+      display: flex; gap: 16px; flex-wrap: wrap;
+      margin-top: 44px;
+      animation: fadeUp .7s .3s ease both;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--blue);
+      color: var(--white);
+      padding: 18px 38px;
+      border-radius: var(--radius);
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: .04em;
+      transition: background .2s, transform .15s, box-shadow .2s;
+      box-shadow: 0 8px 32px rgba(47,95,163,.45);
+    }
+    .btn-primary:hover { background: var(--blue-light); transform: translateY(-2px); box-shadow: 0 14px 40px rgba(47,95,163,.5); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: transparent;
+      border: 2px solid rgba(255,255,255,.2);
+      color: var(--white);
+      padding: 16px 36px;
+      border-radius: var(--radius);
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      letter-spacing: .04em;
+      transition: border-color .2s, background .2s;
+    }
+    .btn-secondary:hover { border-color: var(--accent); background: rgba(232,240,64,.07); }
+    .hero-stats {
+      display: flex; gap: 40px; flex-wrap: wrap;
+      margin-top: 40px;
+      padding-top: 30px;
+      border-top: 1px solid rgba(255,255,255,.1);
+      animation: fadeUp .7s .4s ease both;
+    }
+    .stat-item .num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.6rem;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .stat-item .lbl {
+      font-size: .82rem;
+      color: rgba(255,255,255,.5);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      margin-top: 4px;
+    }
+
+    /* ---------- AUTO‑PLAY CAROUSEL (no buttons) ---------- */
+    .carousel-container {
+      position: relative;
+      background: rgba(15,20,30,0.7);
+      backdrop-filter: blur(8px);
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: 0 25px 40px -10px rgba(0,0,0,0.5);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .carousel-viewport {
+      overflow: hidden;
+      border-radius: 8px;
+    }
+    .carousel-slides {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+      will-change: transform;
+    }
+    .slide {
+      flex: 0 0 100%;
+      position: relative;
+    }
+    .slide img {
+      width: 100%;
+      height: auto;
+      display: block;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      background: #1a2536;
+    }
+    .slide-caption {
+      position: absolute;
+      bottom: 12px; left: 16px;
+      background: rgba(26,29,38,0.8);
+      backdrop-filter: blur(4px);
+      color: white;
+      padding: 6px 18px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+      border-left: 4px solid var(--accent);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    /* No buttons, no dots — clean auto‑rotate */
+    .carousel-hint {
+      text-align: center;
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 1px;
+    }
+
+    /* ---------- TRUST BAR ---------- */
+    .trust-bar {
+      background: var(--blue-dark);
+      border-top: 1px solid rgba(255,255,255,.08);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      padding: 18px 5vw;
+      display: flex; align-items: center; justify-content: center;
+      gap: 48px; flex-wrap: wrap;
+    }
+    .trust-item {
+      display: flex; align-items: center; gap: 10px;
+      font-size: .88rem;
+      color: rgba(255,255,255,.7);
+      font-weight: 500;
+      letter-spacing: .04em;
+    }
+    .trust-item svg { color: var(--accent); flex-shrink: 0; }
+
+    /* ---------- SECTIONS ---------- */
+    section { padding: 100px 5vw; }
+    .section-label {
+      font-size: .78rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--blue-light);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+    h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      letter-spacing: .03em;
+      line-height: 1;
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+    h2 span { color: var(--accent); }
+    .sub-copy {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,.6);
+      max-width: 560px;
+      line-height: 1.75;
+    }
+
+    /* services */
+    #services { background: var(--charcoal); }
+    .services-header { margin-bottom: 60px; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2px;
+    }
+    .service-card {
+      background: #1f2436;
+      padding: 44px 36px;
+      position: relative;
+      overflow: hidden;
+      transition: transform .3s, background .3s;
+      cursor: default;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--blue);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .3s;
+    }
+    .service-card:hover { background: #232840; transform: translateY(-3px); }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-icon {
+      width: 52px; height: 52px;
+      background: rgba(47,95,163,.18);
+      border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 24px;
+      font-size: 1.6rem;
+    }
+    .service-card h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.55rem;
+      letter-spacing: .05em;
+      margin-bottom: 12px;
+    }
+    .service-card p {
+      font-size: .94rem;
+      color: rgba(255,255,255,.55);
+      line-height: 1.7;
+    }
+
+    /* why us */
+    #why { background: #141824; }
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .why-visual { position: relative; }
+    .why-card-big {
+      background: var(--blue-dark);
+      border-radius: 8px;
+      padding: 50px 44px;
+      position: relative;
+      overflow: hidden;
+    }
+    .why-card-big::after {
+      content: 'A';
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18rem;
+      position: absolute;
+      right: -20px; bottom: -40px;
+      color: rgba(255,255,255,.05);
+      line-height: 1;
+      pointer-events: none;
+    }
+    .why-card-big .big-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 5rem;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .why-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--charcoal);
+      font-weight: 700;
+      font-size: .78rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 3px;
+      margin-bottom: 20px;
+    }
+    .reasons-list { display: flex; flex-direction: column; gap: 28px; }
+    .reason-item { display: flex; gap: 18px; align-items: flex-start; }
+    .reason-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: rgba(47,95,163,.18);
+      border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    /* process */
+    #process { background: var(--charcoal); }
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      margin-top: 60px;
+      position: relative;
+    }
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 28px; left: 12.5%; right: 12.5%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--blue), var(--blue-light));
+      z-index: 0;
+    }
+    .step {
+      text-align: center; padding: 0 20px;
+      position: relative; z-index: 1;
+    }
+    .step-num {
+      width: 56px; height: 56px;
+      background: var(--blue);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      margin: 0 auto 24px;
+      border: 3px solid var(--charcoal);
+    }
+
+    /* testimonials */
+    #testimonials { background: #141824; }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 60px;
+    }
+    .review-card {
+      background: #1f2436;
+      border-radius: 6px;
+      padding: 36px 30px;
+    }
+    .stars { color: var(--accent); margin-bottom: 16px; }
+    .review-text { font-style: italic; color: rgba(255,255,255,.75); }
+
+    /* CTA */
+    #cta {
+      background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 60%, var(--blue-light) 100%);
+      padding: 100px 5vw; text-align: center;
+    }
+    .phone-big {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      color: var(--accent); text-decoration: none;
+    }
+    .btn-accent {
+      background: var(--accent); color: var(--charcoal);
+      padding: 18px 44px; border-radius: var(--radius);
+      font-weight: 800; text-decoration: none;
+    }
+
+    /* contact */
+    #contact { background: var(--charcoal); }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+    }
+    .form-group input, .form-group textarea, .form-group select {
+      background: #1f2436; border: 1px solid rgba(255,255,255,.1);
+      color: white; padding: 14px 18px; border-radius: var(--radius);
+    }
+    .submit-btn {
+      background: var(--blue); color: white; padding: 18px;
+      border: none; border-radius: var(--radius); font-weight: 700;
+    }
+
+    /* footer */
+    footer {
+      background: #0d1018; padding: 40px 5vw;
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: 1px solid rgba(255,255,255,.06);
+    }
+
+    /* reveal animations */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    /* responsive */
+    @media (max-width: 900px) {
+      .hero-row { flex-direction: column; }
+      .why-grid, .contact-grid { grid-template-columns: 1fr; }
+      .process-steps { grid-template-columns: repeat(2,1fr); gap: 36px; }
+      .process-steps::before { display: none; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">
+        <a href="#services">
+      <img src="a rated logo.jpg" alt="A Rated Waste Services"/>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#process">How It Works</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="tel:07422697241" class="nav-cta">📞 07422 697241</a>
+  </nav>
+
+  <!-- HERO with AUTO‑PLAYING CAROUSEL (no buttons) -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-triangle"></div>
+    <div class="hero-triangle2"></div>
+    
+    <div class="hero-row">
+      <!-- Left content -->
+      <div class="hero-content">
+        <div class="hero-tag"><span></span>North East's Trusted Waste Removal</div>
+        <h1>Rubbish Gone.<br><em>Same Day.</em></h1>
+        <p class="hero-sub">Fast, affordable, and reliable waste clearance across Newcastle, Gateshead & the entire North East. See the difference — real before & after.</p>
+        <div class="hero-ctas">
+          <a href="tel:07422697241" class="btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .18h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>
+            Call for a Free Quote
+          </a>
+          <a href="#contact" class="btn-secondary">
+            Get a Quote Online →
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item"><div class="num">500+</div><div class="lbl">Jobs Completed</div></div>
+          <div class="stat-item"><div class="num">5★</div><div class="lbl">Rating</div></div>
+          <div class="stat-item"><div class="num">Same</div><div class="lbl">Day Available</div></div>
+          <div class="stat-item"><div class="num">NE</div><div class="lbl">Wide Coverage</div></div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Auto‑playing carousel (no buttons, no dots) -->
+      <div class="hero-carousel-wrapper reveal">
+        <div class="carousel-container">
+          <div class="carousel-viewport">
+            <div class="carousel-slides" id="carouselSlides">
+              <!-- Slide 1: Before 1 -->
+              <div class="slide">
+                <img src="beore one.jpg" alt="Before cleanup - cluttered space" />
+                <div class="slide-caption">🏚️ BEFORE </div>
+              </div>
+              <!-- Slide 2: After 1 -->
+              <div class="slide">
+                <img src="ater one.jpg" alt="After cleanup - clear space" />
+                <div class="slide-caption">✨ AFTER </div>
+              </div>
+              <!-- Slide 3: Before 2 -->
+              <div class="slide">
+                <img src="beore two.jpg" alt="Before waste removal" />
+                <div class="slide-caption">🏚️ BEFORE</div>
+              </div>
+              <!-- Slide 4: After 2 -->
+              <div class="slide">
+                <img src="ater two.jpg" alt="After waste cleared" />
+                <div class="slide-caption">✨ AFTER </div>
+              </div>
+            </div>
+          </div>
+          <!-- No buttons, no dots – purely auto‑rotating -->
+          <div class="carousel-hint">
+           A Rated Waste Services
+          </div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="trust-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Fully Licensed & Insured</div>
+    <div class="trust-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Responsible Recycling</div>
+    <div class="trust-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>No Hidden Charges</div>
+    <div class="trust-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Free Quotes</div>
+    <div class="trust-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Newcastle & Gateshead</div>
+  </div>
+
+  <!-- SERVICES, WHY, PROCESS, TESTIMONIALS, CTA, CONTACT (unchanged) -->
+  <section id="services">
+    <div class="services-header reveal"><div class="section-label">What We Remove</div><h2>No Job Too Big,<br><span>No Job Too Small</span></h2><p class="sub-copy">From a single sofa to a full house clearance, our team shows up fast and clears everything safely.</p></div>
+    <div class="services-grid">
+      <div class="service-card reveal"><div class="service-icon">🏠</div><h3>House Clearances</h3><p>Full or partial home clearances handled efficiently.</p></div>
+      <div class="service-card reveal"><div class="service-icon">🛋️</div><h3>Furniture & Bulky Waste</h3><p>Sofas, mattresses, white goods — we load and clear same day.</p></div>
+      <div class="service-card reveal"><div class="service-icon">🏗️</div><h3>Builders Waste</h3><p>Rubble, plasterboard, timber cleared fast.</p></div>
+      <div class="service-card reveal"><div class="service-icon">🏢</div><h3>Commercial Clearances</h3><p>Office, retail, industrial — minimal disruption.</p></div>
+      <div class="service-card reveal"><div class="service-icon">🌿</div><h3>Garden Waste</h3><p>Green waste, fencing, soil.</p></div>
+      <div class="service-card reveal"><div class="service-icon">♻️</div><h3>Responsible Recycling</h3><p>We sort and recycle, landfill last.</p></div>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="why-grid">
+      <div class="why-visual reveal"><div class="why-card-big"><div class="why-badge">⭐ Top Rated in the North East</div><div class="big-num">A Rated.</div><div class="big-text">That's not just our name —<br>it's our standard.</div><div class="big-sub">Every job gets A‑rated care.</div></div></div>
+      <div class="why-content"><div class="section-label reveal">Why Choose Us</div><h2 class="reveal">The Reliable Choice<br><span>For the North East</span></h2>
+        <div class="reasons-list">
+          <div class="reason-item reveal"><div class="reason-icon">⚡</div><div><h4>Same-Day Collection</h4><p>Call today, cleared today.</p></div></div>
+          <div class="reason-item reveal"><div class="reason-icon">💷</div><div><h4>Transparent Pricing</h4><p>Upfront quote, no surprises.</p></div></div>
+          <div class="reason-item reveal"><div class="reason-icon">🛡️</div><div><h4>Licensed & Insured</h4><p>Registered waste carrier.</p></div></div>
+          <div class="reason-item reveal"><div class="reason-icon">♻️</div><div><h4>Eco-Responsible</h4><p>Recycle & donate first.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div style="text-align:center;"><div class="section-label reveal">How It Works</div></div>
+    <h2 style="text-align:center;" class="reveal">Book in <span>3 Simple Steps</span></h2>
+    <div class="process-steps">
+      <div class="step reveal"><div class="step-num">1</div><h4>Call / Message</h4><p>Tell us what you need.</p></div>
+      <div class="step reveal"><div class="step-num">2</div><h4>Free Quote</h4><p>Clear price, no obligation.</p></div>
+      <div class="step reveal"><div class="step-num">3</div><h4>We Arrive</h4><p>Load & clear everything.</p></div>
+      <div class="step reveal"><div class="step-num">4</div><h4>Space Restored</h4><p>Done and dusted. ✅</p></div>
+    </div>
+  </section>
+
+  <section id="testimonials">
+    <div class="section-label reveal">Real Customers</div><h2 class="reveal">What Our Clients<br><span>Are Saying</span></h2>
+    <div class="reviews-grid">
+      <div class="review-card reveal"><div class="stars">★★★★★</div><p class="review-text">"Fantastic service. Cleared my garage same day. Polite team!"</p><div class="reviewer"><div class="reviewer-avatar">SK</div><div><div class="reviewer-name">Sarah K.</div><div class="reviewer-loc">Newcastle</div></div></div></div>
+      <div class="review-card reveal"><div class="stars">★★★★★</div><p class="review-text">"Full house clearance in Kenton. Fast, fair price. Highly recommend."</p><div class="reviewer"><div class="reviewer-avatar">MJ</div><div><div class="reviewer-name">Mark J.</div><div class="reviewer-loc">Kenton</div></div></div></div>
+      <div class="review-card reveal"><div class="stars">★★★★★</div><p class="review-text">"Builders waste cleared urgently. Came same day, left site spotless."</p><div class="reviewer"><div class="reviewer-avatar">TR</div><div><div class="reviewer-name">Tom R.</div><div class="reviewer-loc">Gateshead</div></div></div></div>
+    </div>
+  </section>
+
+  <section id="cta"><div class="inner"><h2>Ready to Clear<br>Your Space Today?</h2><p class="sub-copy">One call handles it all.</p><a href="tel:07422697241" class="phone-big">📞 07422 697241</a><div class="cta-buttons"><a href="tel:07422697241" class="btn-accent">Call Now — Free Quote</a><a href="#contact" class="btn-secondary">Send Message</a></div></div></section>
+
+  <section id="contact">
+    <div class="contact-grid">
+      <div class="contact-info"><div class="section-label reveal">Get In Touch</div><h2 class="reveal">Let's Get Your<br><span>Space Cleared</span></h2>
+        <div class="contact-detail reveal"><div class="contact-icon">📞</div><div><h4>Phone</h4><a href="tel:07422697241">07422 697241</a></div></div>
+        <div class="contact-detail reveal"><div class="contact-icon">✉️</div><div><h4>Email</h4><a href="mailto:arwaste@icloud.com">arwaste@icloud.com</a></div></div>
+        <div class="contact-detail reveal"><div class="contact-icon">📍</div><div><h4>Area Covered</h4><span>Newcastle, Gateshead & North East</span></div></div>
+      </div>
+      <div class="contact-form reveal">
+        <div class="form-row"><div class="form-group"><label>First Name</label><input type="text" placeholder="John"></div><div class="form-group"><label>Last Name</label><input type="text" placeholder="Smith"></div></div>
+        <div class="form-group"><label>Phone</label><input type="tel" placeholder="07xxx xxxxxx"></div>
+        <div class="form-group"><label>Email</label><input type="email" placeholder="you@example.com"></div>
+        <div class="form-group"><label>Type of Waste</label><select><option>Select...</option><option>House Clearance</option><option>Furniture</option><option>Builders Waste</option><option>Garden</option></select></div>
+        <div class="form-group"><label>Details</label><textarea placeholder="Describe what needs clearing..."></textarea></div>
+        <button class="submit-btn" onclick="this.textContent='✅ Request Sent!'; this.style.background='#1a3d72';">Send Quote Request →</button>
+      </div>
+    </div>
+  </section>
+
+  <footer> 
+    <div class="footer-text">© 2026 A Rated Waste Services. Newcastle & Gateshead.</div>
+    <div class="footer-links"><a href="tel:07422697241">07422 697241</a>
+        <a href="mailto:arwaste@icloud.com">arwaste@icloud.com</a></div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Nav shrink
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      nav.style.height = window.scrollY > 60 ? '62px' : '76px';
+    });
+
+    // ---------- AUTO‑PLAY CAROUSEL (no buttons) ----------
+    (function(){
+      const slidesContainer = document.getElementById('carouselSlides');
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const totalSlides = slides.length;
+      let currentIndex = 0;
+      let autoPlayInterval;
+
+      function goToSlide(index) {
+        currentIndex = (index + totalSlides) % totalSlides;
+        slidesContainer.style.transform = `translateX(-${currentIndex * 100}%)`;
+      }
+
+      function nextSlide() {
+        goToSlide(currentIndex + 1);
+      }
+
+      function startAutoPlay() {
+        if (autoPlayInterval) clearInterval(autoPlayInterval);
+        autoPlayInterval = setInterval(nextSlide, 4000); // 4 seconds per slide
+      }
+
+      function stopAutoPlay() {
+        if (autoPlayInterval) {
+          clearInterval(autoPlayInterval);
+          autoPlayInterval = null;
+        }
+      }
+
+      // Initialize
+      goToSlide(0);
+      startAutoPlay();
+
+      // Pause on hover / focus for better UX
+      const carouselContainer = document.querySelector('.carousel-container');
+      carouselContainer.addEventListener('mouseenter', stopAutoPlay);
+      carouselContainer.addEventListener('mouseleave', startAutoPlay);
+      
+      // Optional: keep playing even if user tabs away, but respect hover.
+      // Also support touch devices: pause on touch?
+      carouselContainer.addEventListener('touchstart', stopAutoPlay, {passive: true});
+      carouselContainer.addEventListener('touchend', () => {
+        // restart after a short delay
+        setTimeout(startAutoPlay, 2000);
+      });
+
+      // Cleanup on page unload (not strictly necessary)
+      window.addEventListener('beforeunload', () => stopAutoPlay());
+    })();
+  </script>
+</body>
+</html>
